@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تحدي التوازن الجماعي</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 4 29 27H3z' fill='%2334389a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="act-3">
+<div class="wrap">
+<header class="top"><span class="title">تحدي التوازن الجماعي</span><a class="btn" href="../">كل الأنشطة</a></header>
+<div class="progress"><i></i></div><p class="progress-label"></p>
+<main>
+<div class="safety instruction"><p>قف قرب جدار أو كرسي. لمسه مسموح دائماً.</p><button type="button" class="listen" data-say="قف قرب جدار أو كرسي، لمسه مسموح دائماً." data-mp3="audio/step-1.mp3">استمع</button></div>
+<div class="roles" id="roles" hidden></div>
+<section class="step card"><h1>تحدي التوازن الجماعي</h1><p class="big">ثبّت الكرة… وثبّت جسمك</p><div class="choices" id="modes"><button type="button" aria-pressed="true" data-mode="sensor">وضع المستشعر: امسك الجهاز وثبّت الكرة</button><button type="button" aria-pressed="false" data-mode="referee">وضع الحَكَم: زميلك يقيس ثباتك بزرّين</button></div><button type="button" class="primary huge" id="start">ابدأ</button></section>
+<section class="step" hidden><h2>إعداد الفريق</h2><div class="instruction"><p>كم لاعباً في فريقك؟ الأسماء اختيارية.</p><button type="button" class="listen" data-say="كم لاعباً في فريقك؟ الأسماء اختيارية.">استمع</button></div>
+<div class="card"><div class="row fill" id="count"></div><div id="names"></div></div></section>
+<section class="step" hidden><h2 id="turnTitle"></h2><div class="instruction"><p>اختر المستوى المناسب لك.</p><button type="button" class="listen" data-say="اختر المستوى المناسب لك.">استمع</button></div>
+<div class="card"><div class="choices" id="levels"></div></div></section>
+<section class="step" hidden><h2 id="playTitle"></h2><div class="instruction"><p id="pose"></p><button type="button" class="listen" data-say="x">استمع</button></div>
+<div class="card"><div class="feedback info" id="note" role="status"></div>
+<div id="count3" class="count" hidden></div>
+<svg id="field" class="field" viewBox="-104 -104 208 208" role="img" aria-label="ملعب الكرة"><circle r="100" fill="#fff" stroke="#44586a" stroke-width="3"/><circle id="goal" r="60" fill="#dcefe2" stroke="#1a6137" stroke-width="3" stroke-dasharray="8 5"/><circle id="ball" r="10" fill="#b04f06" stroke="#fff" stroke-width="2"/></svg>
+<div id="live" hidden><p class="big" id="liveText"></p><div class="meter"><i id="meter"></i></div><p id="left"></p></div>
+<div class="row fill referee" id="refBtns" hidden><button type="button" id="steady" aria-pressed="false">ثابت</button><button type="button" id="lost" aria-pressed="false">فقد التوازن</button></div>
+<div class="row fill"><button type="button" class="primary huge" id="go">ابدأ</button><button type="button" class="primary huge" id="level0" hidden>اضبط الوضع المستوي</button><button type="button" id="stop" hidden>أوقف المحاولة</button></div></div></section>
+<section class="step" hidden><h2>نتيجتك</h2><div class="instruction"><p>أحسنت. قارن زمنك بمحاولتك السابقة.</p><button type="button" class="listen" data-say="أحسنت. قارن زمنك بمحاولتك السابقة." data-mp3="audio/step-5.mp3">استمع</button></div>
+<div class="card"><p class="big" id="result"></p><div class="meter"><i id="resMeter"></i></div><div class="feedback" id="compare"></div><button type="button" id="retry">أعد المحاولة في دوري</button></div></section>
+<section class="step" hidden><h2>لوحة الفريق</h2><div class="instruction"><p>مجموع ثواني الفريق في كل جولة.</p><button type="button" class="listen" data-say="مجموع ثواني الفريق في كل جولة.">استمع</button></div>
+<div class="card"><div id="rounds"></div><div class="feedback" id="teamMsg"></div><h3>الأدوار التي جرّبها كل لاعب</h3><div id="did"></div><div class="row fill"><button type="button" id="reset">جولة جديدة</button><span class="row" id="resetSure" hidden><span>يمسح هذا كل النتائج. هل تتابع؟</span><button type="button" class="primary" id="resetYes">نعم، امسح</button><button type="button" id="resetNo">لا</button></span></div></div></section>
+</main>
+</div>
+<div class="overlay" id="rest" role="dialog" aria-modal="true" aria-labelledby="restT" hidden><div class="card"><h2 id="restT">خذ نفساً واشرب ماء</h2><button type="button" class="primary huge" id="ready">جاهز</button></div></div>
+<script src="../assets/js/common.js"></script>
+<script src="activity.js"></script>
+</body>
+</html>

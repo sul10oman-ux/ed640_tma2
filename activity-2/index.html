@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أنا مدرب نفسي</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 4 29 27H3z' fill='%2334389a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="act-2">
+<div class="wrap">
+<header class="top"><span class="title">أنا مدرب نفسي</span><a class="btn" href="../">كل الأنشطة</a></header>
+<div class="progress"><i></i></div><p class="progress-label"></p>
+<main>
+<div id="wipe" class="row" hidden><button type="button" id="wipeAsk">احذف المقاطع من الصفحة</button><span id="wipeSure" class="row" style="margin:0" hidden><span>هل تريد حذف كل المقاطع؟</span><button type="button" class="primary" id="wipeYes">نعم، احذف</button><button type="button" id="wipeNo">لا</button></span></div>
+<section class="step card"><h1>أنا مدرب نفسي</h1><p class="big">شاهد، اختر، جرّب من جديد</p><p class="feedback info">المقطع يبقى على هذا الجهاز فقط ولا يُرفع إلى أي مكان.</p><div class="row"><button type="button" class="primary huge" id="start">ابدأ</button><button type="button" data-timing>أداة قياس زمن 60 م</button></div></section>
+<section class="step" hidden><h2>الخطوة 1: تعرّف على النموذج</h2><div class="instruction"><p>شاهد النموذج: خذ مكانك، استعد، انطلق.</p><button type="button" class="listen" data-say="شاهد النموذج: خذ مكانك، استعد، انطلق." data-mp3="audio/step-1.mp3">استمع</button></div>
+<div class="two"><div class="card" id="modelMain"></div><div class="card"><h3>النقاط الخمس</h3><p>انقر نقطة لتراها في الرسم.</p><div class="points" id="points"></div></div></div></section>
+<section class="step" hidden><h2>الخطوة 2: صوّر المحاولة الأولى</h2><div class="instruction"><p>يقف زميلك جانبك على بعد 3 أمتار تقريباً، ويثبّت الجهاز بزاوية جانبية. اضغط «صوّر».</p><button type="button" class="listen" data-say="يقف زميلك جانبك ويثبّت الجهاز. اضغط صوّر." data-mp3="audio/step-2.mp3">استمع</button></div>
+<div class="card"><div class="row"><label class="btn primary huge filebtn">صوّر<input type="file" accept="video/*" capture="environment" id="file1" aria-label="صوّر المحاولة"></label></div><div class="feedback" id="fbFile1" role="status"></div><video id="prev1" playsinline muted controls hidden></video><p class="muted">المقطع يبقى على هذا الجهاز فقط. يمكنك المتابعة دون تصوير إن أردت.</p></div></section>
+<section class="step" hidden><h2>الخطوة 3: شاهد ببطء</h2><div class="instruction"><p>شاهد بدايتك ببطء بجانب النموذج.</p><button type="button" class="listen" data-say="شاهد بدايتك ببطء بجانب النموذج." data-mp3="audio/step-3.mp3">استمع</button></div>
+<button type="button" class="only-narrow" id="swap" style="margin-bottom:14px">بدّل</button><div class="two" id="slow"><div class="card" id="slowPlayer"></div><div class="card" id="slowModel"></div></div><div class="card" id="shotCard" hidden><h3>اللحظة المثبّتة</h3><div class="two"><canvas class="shot" id="shot"></canvas><div id="shotModel"></div></div></div></section>
+<section class="step" hidden><h2>الخطوة 4: قيّم نفسك</h2><div class="instruction"><p>قيّم نفسك بالبطاقة: هل تحققت كل نقطة؟</p><button type="button" class="listen" data-say="قيّم نفسك بالبطاقة: هل تحققت كل نقطة؟" data-mp3="audio/step-4.mp3">استمع</button></div>
+<div id="rate1"></div></section>
+<section class="step" hidden><h2>الخطوة 5: اختر تصحيحاً واحداً</h2><div class="instruction"><p>اختر تصحيحاً واحداً فقط، وجرّبه في المحاولة التالية.</p><button type="button" class="listen" data-say="اختر تصحيحاً واحداً فقط، وجرّبه في المحاولة التالية." data-mp3="audio/step-5.mp3">استمع</button></div>
+<div class="card"><div id="fix"></div><div class="feedback" id="fixText" role="status"></div></div></section>
+<section class="step" hidden><h2 id="h6"></h2><div class="instruction"><p>يقف زميلك جانبك على بعد 3 أمتار تقريباً، ويثبّت الجهاز بزاوية جانبية. اضغط «صوّر».</p><button type="button" class="listen" data-say="يقف زميلك جانبك ويثبّت الجهاز. اضغط صوّر." data-mp3="audio/step-2.mp3">استمع</button></div>
+<p class="feedback info" id="focus"></p><div class="card"><div class="row"><label class="btn primary huge filebtn">صوّر<input type="file" accept="video/*" capture="environment" id="file2" aria-label="صوّر المحاولة"></label></div><div class="feedback" id="fbFile2" role="status"></div><video id="prev2" playsinline muted controls hidden></video><p class="muted">المقطع يبقى على هذا الجهاز فقط. يمكنك المتابعة دون تصوير إن أردت.</p></div></section>
+<section class="step" hidden><h2>الخطوة 6: قارن المحاولتين</h2><div class="instruction"><p>اضبط كل مقطع على لحظة الانطلاق، ثم اضغط «شغّل معاً».</p><button type="button" class="listen" data-say="اضبط كل مقطع على لحظة الانطلاق، ثم اضغط «شغّل معاً».">استمع</button></div>
+<div class="card"><div class="compare" id="cmp"></div><div class="row fill"><button type="button" class="primary" id="cmpPlay">شغّل معاً</button><button type="button" id="cmpBack">أعد من البداية</button></div><div class="row fill" id="cmpSpeed"></div></div></section>
+<section class="step" hidden><h2 id="h8"></h2><div class="instruction"><p>قيّم نفسك بالبطاقة: هل تحققت كل نقطة؟</p><button type="button" class="listen" data-say="قيّم نفسك بالبطاقة: هل تحققت كل نقطة؟" data-mp3="audio/step-4.mp3">استمع</button></div>
+<div id="rate2"></div></section>
+<section class="step" hidden><h2>ملخص الحصة</h2><div class="card"><p class="big" id="sum"></p><div class="feedback" id="sumMsg"></div><p id="streak"></p><div class="row fill"><button type="button" class="primary" id="more">محاولة أخرى</button><button type="button" data-timing>أداة قياس زمن 60 م</button></div></div></section>
+<section class="step" hidden><h2>قياس زمن 60 م من الفيديو</h2><div class="instruction"><p>اختر مقطع العدو كاملاً. أوقفه عند الإشارة، ثم عند خط النهاية.</p><button type="button" class="listen" data-say="اختر مقطع العدو كاملاً. أوقفه عند الإشارة، ثم عند خط النهاية.">استمع</button></div>
+<div class="two"><div class="card"><div class="row"><label class="btn primary filebtn">اختر مقطع العدو<input type="file" accept="video/*" id="fileT" aria-label="اختر مقطع العدو"></label></div><div class="feedback" id="fbFileT" role="status"></div><div id="timePlayer" hidden></div></div>
+<div class="card"><div class="row fill"><button type="button" id="markS">لحظة الإشارة</button><button type="button" id="markE">لحظة الوصول</button></div><p>الإشارة: <span id="tS">–</span><br>الوصول: <span id="tE">–</span></p><p class="big" id="tR"></p><p class="muted">القياس تقريبي: الإطار الواحد نحو 0.03 ثانية.</p><h3>القياس القبلي (اختياري)</h3><div id="tPad"></div><p id="tB"></p><div class="feedback" id="tMsg" role="status"></div></div></div></section>
+</main>
+</div>
+<script src="../assets/js/common.js"></script>
+<script src="activity.js"></script>
+</body>
+</html>
