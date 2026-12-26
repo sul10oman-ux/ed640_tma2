@@ -1,6 +1,7 @@
 /* يحفظ ملفات الموقع نفسها على الجهاز لتعمل دون إنترنت. لا يحفظ أي بيانات للطالب. */
-const CACHE = 'tma2-v1';
-const FILES = ['./', 'assets/css/style.css', 'assets/js/common.js',
+const CACHE = 'tma2-v2';
+const FILES = ['./', 'assets/css/style.css', 'assets/js/common.js', 'assets/js/prefs.js',
+  ...['arabic-400', 'arabic-700', 'latin-400', 'latin-700'].map(f => `assets/fonts/tajawal-${f}-normal.woff2`),
   'activity-1/', 'activity-1/activity.js', 'activity-2/', 'activity-2/activity.js', 'activity-3/', 'activity-3/activity.js'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); });
 self.addEventListener('activate', e => e.waitUntil((async () => {

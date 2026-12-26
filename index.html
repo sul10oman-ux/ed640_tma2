@@ -5,17 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>أنشطة تعلّم تفاعلية</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 4 29 27H3z' fill='%2334389a'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/tajawal-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/prefs.js"></script>
 </head>
 <body class="">
 <div class="wrap">
-<header><h1>أنشطة تعلّم تفاعلية</h1><p class="big muted">اختر نشاطاً وابدأ. كل نشاط يعمل على الهاتف والجهاز اللوحي.</p></header>
+<header><h1>أنشطة تعلّم تفاعلية</h1><p class="big muted">اختر نشاطاً وابدأ. كل نشاط يعمل على الهاتف والجهاز اللوحي.</p><div data-view></div></header>
 <main class="home-cards">
-<article class="card home-card"><svg viewBox="0 0 240 150" aria-hidden="true"><path d="M50 120 190 120 110 30z" fill="#fff" stroke="#34389a" stroke-width="6" stroke-linejoin="round"/><circle cx="50" cy="120" r="13" fill="#14246e"/><circle cx="190" cy="120" r="13" fill="#b04f06"/><circle cx="110" cy="30" r="13" fill="#9b1d6a"/></svg><h2>المحقق الهندسي</h2><p>اسحب رؤوس المثلث، واكتشف سرّ زواياه.</p><a class="btn primary" href="activity-1/" aria-label="افتح نشاط المحقق الهندسي">افتح النشاط</a></article>
-<article class="card home-card"><svg viewBox="0 0 240 150" aria-hidden="true"><path d="M20 132H220" stroke="#96360f" stroke-width="5"/><g fill="none" stroke="#6f270a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M148 76 98 60 118 92 106 126M98 60 84 98 60 126M148 76 152 126"/></g><circle cx="170" cy="66" r="13" fill="#6f270a"/></svg><h2>أنا مدرب نفسي</h2><p>صوّر بداية العدو، وشاهدها ببطء، واختر تصحيحاً واحداً.</p><a class="btn primary" href="activity-2/" aria-label="افتح نشاط أنا مدرب نفسي">افتح النشاط</a></article>
-<article class="card home-card"><svg viewBox="0 0 240 150" aria-hidden="true"><circle cx="120" cy="75" r="60" fill="#fff" stroke="#1a6137" stroke-width="5"/><circle cx="120" cy="75" r="34" fill="#dcefe2" stroke="#1a6137" stroke-width="4" stroke-dasharray="9 7"/><circle cx="130" cy="68" r="13" fill="#b04f06"/></svg><h2>تحدي التوازن الجماعي</h2><p>ثبّت الكرة وثبّت جسمك، وتبادل الأدوار مع فريقك.</p><a class="btn primary" href="activity-3/" aria-label="افتح نشاط تحدي التوازن الجماعي">افتح النشاط</a></article>
+<article class="card home-card"><svg viewBox="0 0 240 150" aria-hidden="true"><path d="M50 120 190 120 110 30z" fill="var(--card)" stroke="var(--h1)" stroke-width="6" stroke-linejoin="round"/><circle cx="50" cy="120" r="13" fill="var(--a)"/><circle cx="190" cy="120" r="13" fill="var(--b)"/><circle cx="110" cy="30" r="13" fill="var(--c)"/></svg><h2>المحقق الهندسي</h2><p>اسحب رؤوس المثلث، واكتشف سرّ زواياه.</p><a class="btn primary" href="activity-1/" aria-label="افتح نشاط المحقق الهندسي">افتح النشاط</a></article>
+<article class="card home-card"><svg viewBox="0 0 240 150" aria-hidden="true"><path d="M20 132H220" stroke="var(--h2)" stroke-width="5"/><g fill="none" stroke="var(--limb)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M148 76 98 60 118 92 106 126M98 60 84 98 60 126M148 76 152 126"/></g><circle cx="170" cy="66" r="13" fill="var(--limb)"/></svg><h2>أنا مدرب نفسي</h2><p>صوّر بداية العدو، وشاهدها ببطء، واختر تصحيحاً واحداً.</p><a class="btn primary" href="activity-2/" aria-label="افتح نشاط أنا مدرب نفسي">افتح النشاط</a></article>
+<article class="card home-card"><svg viewBox="0 0 240 150" aria-hidden="true"><circle cx="120" cy="75" r="60" fill="var(--card)" stroke="var(--h3)" stroke-width="5"/><circle cx="120" cy="75" r="34" fill="var(--ok-bg)" stroke="var(--h3)" stroke-width="4" stroke-dasharray="9 7"/><circle cx="130" cy="68" r="13" fill="var(--b)"/></svg><h2>تحدي التوازن الجماعي</h2><p>ثبّت الكرة وثبّت جسمك، وتبادل الأدوار مع فريقك.</p><a class="btn primary" href="activity-3/" aria-label="افتح نشاط تحدي التوازن الجماعي">افتح النشاط</a></article>
 </main>
-<p class="muted" style="margin-top:20px">لا تُحفظ أي بيانات ولا تُرسل إلى أي مكان. كل شيء يختفي عند إغلاق الصفحة.</p>
+<p class="muted" style="margin-top:20px">لا تُحفظ أي بيانات عنك ولا تُرسل إلى أي مكان. كل شيء يختفي عند إغلاق الصفحة.</p>
 </div>
 <script src="assets/js/common.js"></script>
 </body>

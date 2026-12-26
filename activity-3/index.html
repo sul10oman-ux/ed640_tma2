@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>تحدي التوازن الجماعي</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 4 29 27H3z' fill='%2334389a'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/tajawal-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/style.css">
+<script src="../assets/js/prefs.js"></script>
 </head>
 <body class="act-3">
 <div class="wrap">
-<header class="top"><span class="title">تحدي التوازن الجماعي</span><a class="btn" href="../">كل الأنشطة</a></header>
+<header class="top"><span class="title">تحدي التوازن الجماعي</span><div class="top-buttons" data-view><a class="btn" href="../">كل الأنشطة</a></div></header>
 <div class="progress"><i></i></div><p class="progress-label"></p>
 <main>
 <div class="safety instruction"><p>قف قرب جدار أو كرسي. لمسه مسموح دائماً.</p><button type="button" class="listen" data-say="قف قرب جدار أو كرسي، لمسه مسموح دائماً." data-mp3="audio/step-1.mp3">استمع</button></div>
@@ -22,7 +24,7 @@
 <section class="step" hidden><h2 id="playTitle"></h2><div class="instruction"><p id="pose"></p><button type="button" class="listen" data-say="x">استمع</button></div>
 <div class="card"><div class="feedback info" id="note" role="status"></div>
 <div id="count3" class="count" hidden></div>
-<svg id="field" class="field" viewBox="-104 -104 208 208" role="img" aria-label="ملعب الكرة"><circle r="100" fill="#fff" stroke="#44586a" stroke-width="3"/><circle id="goal" r="60" fill="#dcefe2" stroke="#1a6137" stroke-width="3" stroke-dasharray="8 5"/><circle id="ball" r="10" fill="#b04f06" stroke="#fff" stroke-width="2"/></svg>
+<svg id="field" class="field" viewBox="-104 -104 208 208" role="img" aria-label="ملعب الكرة"><circle r="100" fill="var(--card)" stroke="var(--soft)" stroke-width="3"/><circle id="goal" r="60" fill="var(--tint)" stroke="var(--main)" stroke-width="3" stroke-dasharray="8 5"/><circle id="ball" r="10" fill="var(--b)" stroke="var(--card)" stroke-width="2"/></svg>
 <div id="live" hidden><p class="big" id="liveText"></p><div class="meter"><i id="meter"></i></div><p id="left"></p></div>
 <div class="row fill referee" id="refBtns" hidden><button type="button" id="steady" aria-pressed="false">ثابت</button><button type="button" id="lost" aria-pressed="false">فقد التوازن</button></div>
 <div class="row fill"><button type="button" class="primary huge" id="go">ابدأ</button><button type="button" class="primary huge" id="level0" hidden>اضبط الوضع المستوي</button><button type="button" id="stop" hidden>أوقف المحاولة</button></div></div></section>

@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const { $, $$, el, feedback, stepper, numpad, choices } = App;
-  const COLORS = ['#14246e', '#b04f06', '#9b1d6a'], NAMES = ['A', 'B', 'C'];
+  const COLORS = ['var(--a)', 'var(--b)', 'var(--c)'], NAMES = ['A', 'B', 'C'];
   const NS = 'http://www.w3.org/2000/svg';
   const svg = (tag, attrs, text) => {
     const n = document.createElementNS(NS, tag);
@@ -52,7 +52,7 @@
       bis: (() => { const x = m.x + n.x, y = m.y + n.y, d = Math.hypot(x, y) || 1; return { x: x / d, y: y / d }; })() };
   }
   /* حجم خط داخل الرسم لا يقل عن 20px على الشاشة */
-  const fontFor = root => { const m = root.ownerSVGElement ? root.ownerSVGElement.getScreenCTM() : root.getScreenCTM(); return Math.max(24, 21 / (m && m.a ? m.a : 1)); };
+  const fontFor = root => { const m = root.ownerSVGElement ? root.ownerSVGElement.getScreenCTM() : root.getScreenCTM(); return Math.max(24, 21 / (m && m.a ? m.a : 1)) * Math.min(1.2, +getComputedStyle(document.documentElement).getPropertyValue('--fs') || 1); };
   function drawAngles(root, p, texts, gap = 0) {
     const size = fontFor(root);
     const spots = p.map((v, i) => { const { bis } = arcPath(p, i, 1); return { x: v.x + bis.x * (gap + 36), y: v.y + bis.y * (gap + 34) + 8 }; });
@@ -144,11 +144,11 @@
       const p = this.p, ang = shownAngles(p), m = this.svg.getScreenCTM();
       const r = Math.max(28, 28.5 / (m && m.a ? m.a : 1)); // قطر المقبض 56px على الأقل في كل المقاسات
       const g = this.layer, apex = this.sides ? apexOf(p) : -1;
-      g.replaceChildren(svg('polygon', { points: p.map(v => v.x + ',' + v.y).join(' '), fill: '#f1f4f9', stroke: '#44586a', 'stroke-width': 5, 'stroke-linejoin': 'round' }));
+      g.replaceChildren(svg('polygon', { points: p.map(v => v.x + ',' + v.y).join(' '), fill: 'var(--shape)', stroke: 'var(--soft)', 'stroke-width': 5, 'stroke-linejoin': 'round' }));
       if (apex >= 0) {
         const cls = apex !== this.lastApex ? 'pulse' : '';
         for (const o of [(apex + 1) % 3, (apex + 2) % 3])
-          g.append(svg('line', { x1: p[apex].x, y1: p[apex].y, x2: p[o].x, y2: p[o].y, stroke: '#0a7d78', 'stroke-width': 6, 'stroke-linecap': 'round', class: cls }));
+          g.append(svg('line', { x1: p[apex].x, y1: p[apex].y, x2: p[o].x, y2: p[o].y, stroke: 'var(--iso)', 'stroke-width': 6, 'stroke-linecap': 'round', class: cls }));
       }
       this.lastApex = apex;
       drawAngles(g, p, ang.map(a => a + '°'), r);
@@ -157,11 +157,11 @@
         const c = { x: (p[0].x + p[1].x + p[2].x) / 3, y: (p[0].y + p[1].y + p[2].y) / 3 };
         s.forEach((t, i) => {
           const a = p[(i + 1) % 3], b = p[(i + 2) % 3], x = (a.x + b.x) / 2, y = (a.y + b.y) / 2, d = Math.hypot(x - c.x, y - c.y) || 1;
-          g.append(svg('text', { x: Math.max(26, Math.min(374, x + (x - c.x) / d * 24)), y: Math.max(22, Math.min(292, y + (y - c.y) / d * 20 + 7)), 'text-anchor': 'middle', 'font-size': fontFor(g), fill: i !== apex && apex >= 0 ? '#07605c' : '#142534', class: 'halo' }, t));
+          g.append(svg('text', { x: Math.max(26, Math.min(374, x + (x - c.x) / d * 24)), y: Math.max(22, Math.min(292, y + (y - c.y) / d * 20 + 7)), 'text-anchor': 'middle', 'font-size': fontFor(g), fill: i !== apex && apex >= 0 ? 'var(--iso-text)' : 'var(--ink)', class: 'halo' }, t));
         });
         const eq = $('#sides');
         eq.replaceChildren('أطوال الأضلاع: ', ltr(`AB = ${s[2]}`), '، ', ltr(`BC = ${s[0]}`), '، ', ltr(`CA = ${s[1]}`));
-        if (apex >= 0) eq.append(' ', el('strong', { style: 'color:#07605c' }, 'متساويان: ', ltr(NAMES[apex] + NAMES[(apex + 1) % 3]), ' و', ltr(NAMES[apex] + NAMES[(apex + 2) % 3])));
+        if (apex >= 0) eq.append(' ', el('strong', { style: 'color:var(--iso-text)' }, 'متساويان: ', ltr(NAMES[apex] + NAMES[(apex + 1) % 3]), ' و', ltr(NAMES[apex] + NAMES[(apex + 2) % 3])));
       }
       this.handles.forEach((h, i) => {
         h.setAttribute('transform', `translate(${p[i].x} ${p[i].y})`);
@@ -189,6 +189,7 @@
     onShow: i => { if (i === 1) b1.draw(); if (i === 4) b4.draw(); if (i === 5) sketch(PROBLEMS[q]); if (i === 6) result(); }
   });
   $('#start').onclick = () => nav.go(1);
+  document.addEventListener('viewchange', () => { b1.draw(); b4.draw(); sketch(PROBLEMS[q]); }); // يعيد ضبط حجم الأرقام
 
   /* المحطة 1 */
   function drawTables() {
@@ -261,10 +262,10 @@
     const xs = p.map(v => v.x), ys = p.map(v => v.y), w = Math.max(...xs) - Math.min(...xs), h = -Math.min(...ys), k = Math.min(340 / w, 200 / h);
     p = p.map(v => ({ x: (v.x - Math.min(...xs)) * k + (400 - w * k) / 2, y: v.y * k + 130 + h * k / 2 }));
     const root = $('#qSvg');
-    root.replaceChildren(svg('polygon', { points: p.map(v => v.x + ',' + v.y).join(' '), fill: '#f1f4f9', stroke: '#44586a', 'stroke-width': 5, 'stroke-linejoin': 'round' }));
+    root.replaceChildren(svg('polygon', { points: p.map(v => v.x + ',' + v.y).join(' '), fill: 'var(--shape)', stroke: 'var(--soft)', 'stroke-width': 5, 'stroke-linejoin': 'round' }));
     if (pr.iso) for (const i of [0, 1]) {
       const x = (p[i].x + p[2].x) / 2, y = (p[i].y + p[2].y) / 2;
-      root.append(svg('line', { x1: x - 11, y1: y, x2: x + 11, y2: y, stroke: '#07605c', 'stroke-width': 6 }));
+      root.append(svg('line', { x1: x - 11, y1: y, x2: x + 11, y2: y, stroke: 'var(--iso-text)', 'stroke-width': 6 }));
     }
     drawAngles(root, p, pr.labels, 18);
   }
@@ -309,7 +310,7 @@
   $('#present').onclick = () => {
     view.hidden = false;
     const s = $('#presentSvg'), p = lastTriangle;
-    s.replaceChildren(svg('polygon', { points: p.map(v => v.x + ',' + v.y).join(' '), fill: '#f1f4f9', stroke: '#44586a', 'stroke-width': 6, 'stroke-linejoin': 'round' }));
+    s.replaceChildren(svg('polygon', { points: p.map(v => v.x + ',' + v.y).join(' '), fill: 'var(--shape)', stroke: 'var(--soft)', 'stroke-width': 6, 'stroke-linejoin': 'round' }));
     drawAngles(s, p, shownAngles(p).map(a => a + '°'), 14);
     resetTimer(); $('#timerStart').focus();
   };

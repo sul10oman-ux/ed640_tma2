@@ -133,7 +133,7 @@
       if (dt < .5) { // انقطاع طويل يعني أن الشاشة أُخفيت: لا يُحسب
         const step = Math.min(dt, DURATION - elapsed), held = mode === 'referee' ? steady : Math.hypot(ball.x, ball.y) <= LEVELS[level].r;
         elapsed += step; if (held) inside += step;
-        $('#goal').setAttribute('fill', held ? '#a9dcb9' : '#f1f4f6');
+        $('#goal').setAttribute('fill', held ? 'var(--goal-on)' : 'var(--goal-off)');
       }
       $('#meter').style.width = inside / DURATION * 100 + '%';
       $('#liveText').textContent = `ثباتك: ${one(inside)} ثانية`;
